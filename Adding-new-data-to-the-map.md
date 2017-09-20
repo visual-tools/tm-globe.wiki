@@ -1,4 +1,4 @@
-this function
+### To Add Content
 
 ```javascript
 var addContent = 
@@ -39,6 +39,72 @@ so we have:
       * e.g. /Apps/contentAssets/SmartCityCaseStudies/BonnCaseStudy.pdf.jpg
 5. This is an offset IN PIXELS which is used to move Only the Label of the location to aid in positioning labels so they do not overlap
 
-The rest of the behaviour is documented in the Cesium documentation, which can be found here:
+### The specific behaviour of the added content
+* The rest of the behaviour is documented in the Cesium documentation, which can be found here:
 https://cesiumjs.org/refdoc/
+* The code is
+```javascript
+Object.keys(contentByLocationDict)
+      .forEach
+      ( (locationName, index) =>
+        { var value = contentByLocationDict[locationName];
+          
+          var labelOffsetX = 0;
+          var labelOffsetY = -25;
+          if (value.labelOffsetX) labelOffsetX += value.labelOffsetX;
+          if (value.labelOffsetY) labelOffsetY += value.labelOffsetY;
+
+          var entityToAdd =
+            { name: locationName,
+              position : Cesium.Cartesian3.fromDegrees(value.longditude, value.latitude),
+              viewFrom: new Cesium.ConstantPositionProperty(Cesium.Cartesian3(0,0, 30000)),
+              // billboard :
+              // { image : value.billboardImage,
+              // },
+
+
+              label: 
+              { 
+                      text: locationName, 
+                      font: '28pt Helvetica', 
+                      
+                      scale: 1.0, 
+                      
+                      verticalOrigin: Cesium.VerticalOrigin.CENTER, 
+                      pixelOffset: new Cesium.Cartesian2(labelOffsetX, labelOffsetY),
+
+
+                      style: Cesium.LabelStyle.FILL_AND_OUTLINE, 
+                      fillColor: Cesium.Color.BLACK,
+                      outlineColor: Cesium.Color.YELLOW,
+                      
+                      // translucencyByDistance: new Cesium.NearFarScalar(1.5e2, 1.0, 8.0e7, 0.0),
+                      scaleByDistance: new Cesium.NearFarScalar(1.5e2, 1.5, 4.0e7, 0.0),
+
+                      pixelOffsetScaleByDistance: new Cesium.NearFarScalar(1.5e2, 1.0, 4.0e7, 0.1),
+              },
+              point: 
+              {
+                      color: new Cesium.Color(1.0, 0.0, 0.0, 1.0),
+                      pixelSize: 4
+              },
+              description: 
+                '<link rel="stylesheet" type="text/css" href="css/tmforum.globe.visual.tools.css">' +
+                ''
+                ,
+          }
+          if (value.pdf)
+          { entityToAdd.description += '<p class="description pdf"><a href="'+value.pdfURL+'" target="_blank" download >Download ' + locationName + ' PDF Case Study </a></p>';
+            if (! value.video)
+            { entityToAdd.description += '<p class="description video image"><img height="360px" width="90%" src="'  + value.pdfURL + '.jpg"></img></p>';
+            }
+          }  
+          if (value.video)
+          { entityToAdd.description += '<p class="description video">'  + value.video  +'</p>';
+          }
+          
+          viewer.entities.add(entityToAdd); 
+        }
+      );
+```
 
