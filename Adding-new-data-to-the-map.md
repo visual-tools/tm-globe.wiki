@@ -47,25 +47,32 @@ so we have:
 https://cesiumjs.org/refdoc/
 * The code is
 ```javascript
-Object.keys(contentByLocationDict)
+// Iterate through the dictionary and create the interface components
+    Object.keys(contentByLocationDict)
       .forEach
       ( (locationName, index) =>
-        { var value = contentByLocationDict[locationName];
+        { // get value from the dictionary  by key
+          var value = contentByLocationDict[locationName];
           
+          // calculate the offset in pixels of the label
+          //   default is to place the label just above the location (0, -25)
           var labelOffsetX = 0;
           var labelOffsetY = -25;
           if (value.labelOffsetX) labelOffsetX += value.labelOffsetX;
           if (value.labelOffsetY) labelOffsetY += value.labelOffsetY;
 
+          // build the Cesium Entity to add
+          //   (sadly the cesium API page doesnt link to individual entries)
+          //   but the API page is here: https://cesiumjs.org/refdoc/
           var entityToAdd =
-            { name: locationName,
+            { // this is used for the infobox heading
+              name: locationName,
+              // long lat
               position : Cesium.Cartesian3.fromDegrees(value.longditude, value.latitude),
+              // not used
               viewFrom: new Cesium.ConstantPositionProperty(Cesium.Cartesian3(0,0, 30000)),
-              // billboard :
-              // { image : value.billboardImage,
-              // },
-
-
+              
+              // written label on map
               label: 
               { 
                       text: locationName, 
@@ -81,31 +88,35 @@ Object.keys(contentByLocationDict)
                       fillColor: Cesium.Color.BLACK,
                       outlineColor: Cesium.Color.YELLOW,
                       
-                      // translucencyByDistance: new Cesium.NearFarScalar(1.5e2, 1.0, 8.0e7, 0.0),
+                      // this used to shrink the labels when the user zooms out
                       scaleByDistance: new Cesium.NearFarScalar(1.5e2, 1.5, 4.0e7, 0.0),
-
+                      // this is used to make the shrinking look more accurate
                       pixelOffsetScaleByDistance: new Cesium.NearFarScalar(1.5e2, 1.0, 4.0e7, 0.1),
               },
               point: 
-              {
+              {       // A red dot for the location
                       color: new Cesium.Color(1.0, 0.0, 0.0, 1.0),
                       pixelSize: 4
               },
+              // insert the stylesheet into the infobox iframe
               description: 
                 '<link rel="stylesheet" type="text/css" href="css/tmforum.globe.visual.tools.css">' +
                 ''
                 ,
           }
+          // add the pdf and its image if necessary
           if (value.pdf)
           { entityToAdd.description += '<p class="description pdf"><a href="'+value.pdfURL+'" target="_blank" download >Download ' + locationName + ' PDF Case Study </a></p>';
             if (! value.video)
             { entityToAdd.description += '<p class="description video image"><img height="360px" width="90%" src="'  + value.pdfURL + '.jpg"></img></p>';
             }
           }  
+          // add the embeded HTML content
           if (value.video)
           { entityToAdd.description += '<p class="description video">'  + value.video  +'</p>';
           }
           
+          // add the entity to the viewer entityCollection
           viewer.entities.add(entityToAdd); 
         }
       );
