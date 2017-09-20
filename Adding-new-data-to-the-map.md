@@ -34,7 +34,8 @@ for example:
           "BonnCaseStudy.pdf",
           // pixel offset for the location label 
           68, 25,
-        );```
+        );
+```
 so we have:
 1. The display name of the location, which is used for the label on the map, and also the heading in the info box
 2. the long/lat coordinates of the location on the map
