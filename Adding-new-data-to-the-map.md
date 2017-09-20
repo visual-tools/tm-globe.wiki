@@ -8,6 +8,7 @@ https://github.com/visual-tools/tm-globe/commit/506c9677371bb8b6966bf4ff49595592
 ### To Add Content
 
 ```javascript
+// This is the function that is called to add data
 var addContent = 
       ( countryName, latitude, longditude, video, pdf, labelOffsetX, labelOffsetY ) =>    
       { contentByLocationDict[countryName] = 
@@ -27,6 +28,7 @@ can be called to add new data to the map
 
 for example:
 ```javascript
+// This is an example of a functioncall
  addContent
         ( // Name of the Location
           "Bonn", 
