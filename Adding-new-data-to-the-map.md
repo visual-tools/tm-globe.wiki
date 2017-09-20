@@ -1,4 +1,4 @@
-### Commit containing comments
+### Here is the commit containing comments:
 https://github.com/visual-tools/tm-globe/commit/506c9677371bb8b6966bf4ff49595592bf03c505
 
 ### To Add Content
