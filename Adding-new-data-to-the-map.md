@@ -1,3 +1,7 @@
+### Overview
+* PDF's must be uploaded to the server
+* All other content is inserted as one function call added to the source code.
+
 ### Here is the commit containing comments:
 https://github.com/visual-tools/tm-globe/commit/506c9677371bb8b6966bf4ff49595592bf03c505
 
