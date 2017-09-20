@@ -23,14 +23,18 @@ can be called to add new data to the map
 
 for example:
 ```javascript
-addContent
-        ( "Bonn", 
+ addContent
+        ( // Name of the Location
+          "Bonn", 
+          // Lat / Long of the location
           50.7374, 7.0982, 
+          // html content to embed in the infobox
           '<iframe src="https://player.vimeo.com/video/182895880?title=0&byline=0&portrait=0" width="100%" height="360" frameborder="0" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe>',
+          // pdf download content
           "BonnCaseStudy.pdf",
+          // pixel offset for the location label 
           68, 25,
-        );
-```
+        );```
 so we have:
 1. The display name of the location, which is used for the label on the map, and also the heading in the info box
 2. the long/lat coordinates of the location on the map
